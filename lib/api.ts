@@ -1,7 +1,37 @@
+import { Platform } from "react-native";
 import * as SecureStore from "expo-secure-store";
 import { API_BASE_URL, AUTH_TOKEN_KEY } from "@/constants/config";
 
 let inMemoryToken: string | null = null;
+
+async function readPersistedToken(): Promise<string | null> {
+  if (Platform.OS === "web") {
+    if (typeof localStorage === "undefined") {
+      return null;
+    }
+    return localStorage.getItem(AUTH_TOKEN_KEY);
+  }
+
+  return SecureStore.getItemAsync(AUTH_TOKEN_KEY);
+}
+
+async function writePersistedToken(token: string): Promise<void> {
+  if (Platform.OS === "web") {
+    localStorage.setItem(AUTH_TOKEN_KEY, token);
+    return;
+  }
+
+  await SecureStore.setItemAsync(AUTH_TOKEN_KEY, token);
+}
+
+async function removePersistedToken(): Promise<void> {
+  if (Platform.OS === "web") {
+    localStorage.removeItem(AUTH_TOKEN_KEY);
+    return;
+  }
+
+  await SecureStore.deleteItemAsync(AUTH_TOKEN_KEY);
+}
 
 export async function getStoredToken(): Promise<string | null> {
   if (inMemoryToken) {
@@ -9,7 +39,7 @@ export async function getStoredToken(): Promise<string | null> {
   }
 
   try {
-    inMemoryToken = await SecureStore.getItemAsync(AUTH_TOKEN_KEY);
+    inMemoryToken = await readPersistedToken();
     return inMemoryToken;
   } catch {
     return null;
@@ -18,12 +48,12 @@ export async function getStoredToken(): Promise<string | null> {
 
 export async function setStoredToken(token: string): Promise<void> {
   inMemoryToken = token;
-  await SecureStore.setItemAsync(AUTH_TOKEN_KEY, token);
+  await writePersistedToken(token);
 }
 
 export async function clearStoredToken(): Promise<void> {
   inMemoryToken = null;
-  await SecureStore.deleteItemAsync(AUTH_TOKEN_KEY);
+  await removePersistedToken();
 }
 
 export class ApiError extends Error {

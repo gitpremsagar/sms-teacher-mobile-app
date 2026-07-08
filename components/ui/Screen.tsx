@@ -55,10 +55,12 @@ export function Screen({
 
 export function LoadingState({ message = "Loading..." }: { message?: string }) {
   return (
-    <View style={styles.centered}>
-      <ActivityIndicator size="large" color={colors.schoolNavy} />
-      <Text style={styles.loadingText}>{message}</Text>
-    </View>
+    <SafeAreaView style={styles.safe} edges={["left", "right", "bottom"]}>
+      <View style={styles.centered}>
+        <ActivityIndicator size="large" color={colors.schoolNavy} />
+        <Text style={styles.loadingText}>{message}</Text>
+      </View>
+    </SafeAreaView>
   );
 }
 
@@ -85,15 +87,17 @@ export function ErrorState({
   onRetry?: () => void;
 }) {
   return (
-    <View style={styles.empty}>
-      <Text style={styles.errorTitle}>Something went wrong</Text>
-      <Text style={styles.emptyMessage}>{message}</Text>
-      {onRetry ? (
-        <Pressable style={styles.retryButton} onPress={onRetry}>
-          <Text style={styles.retryText}>Try again</Text>
-        </Pressable>
-      ) : null}
-    </View>
+    <SafeAreaView style={styles.safe} edges={["left", "right", "bottom"]}>
+      <View style={styles.empty}>
+        <Text style={styles.errorTitle}>Something went wrong</Text>
+        <Text style={styles.emptyMessage}>{message}</Text>
+        {onRetry ? (
+          <Pressable style={styles.retryButton} onPress={onRetry}>
+            <Text style={styles.retryText}>Try again</Text>
+          </Pressable>
+        ) : null}
+      </View>
+    </SafeAreaView>
   );
 }
 

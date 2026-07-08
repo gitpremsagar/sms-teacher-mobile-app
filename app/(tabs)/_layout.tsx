@@ -1,5 +1,9 @@
-import { Tabs, useRouter } from "expo-router";
+import { Tabs } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 import { useQuery } from "@tanstack/react-query";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "@/providers/AuthProvider";
@@ -10,29 +14,30 @@ import { getInitials, schoolContent } from "@/lib/format";
 
 function TabHeader() {
   const { user, logout } = useAuth();
-  const router = useRouter();
 
   return (
-    <View style={styles.header}>
-      <View>
-        <Text style={styles.headerTitle}>{schoolContent.name}</Text>
-        <Text style={styles.headerSubtitle}>Teacher Portal</Text>
+    <SafeAreaView edges={["top"]} style={styles.headerSafe}>
+      <View style={styles.header}>
+        <View>
+          <Text style={styles.headerTitle}>{schoolContent.name}</Text>
+          <Text style={styles.headerSubtitle}>Teacher Portal</Text>
+        </View>
+        <View style={styles.headerActions}>
+          {user ? (
+            <View style={styles.avatar}>
+              <Text style={styles.avatarText}>{getInitials(user.name)}</Text>
+            </View>
+          ) : null}
+          <Pressable
+            onPress={() => {
+              void logout();
+            }}
+          >
+            <Text style={styles.logout}>Log out</Text>
+          </Pressable>
+        </View>
       </View>
-      <View style={styles.headerActions}>
-        {user ? (
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{getInitials(user.name)}</Text>
-          </View>
-        ) : null}
-        <Pressable
-          onPress={() => {
-            void logout().then(() => router.replace("/login"));
-          }}
-        >
-          <Text style={styles.logout}>Log out</Text>
-        </Pressable>
-      </View>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -63,13 +68,19 @@ function NotificationsTabIcon({
 }
 
 export default function TabsLayout() {
+  const insets = useSafeAreaInsets();
+
   return (
     <Tabs
       screenOptions={{
         header: () => <TabHeader />,
         tabBarActiveTintColor: colors.schoolNavy,
         tabBarInactiveTintColor: colors.textMuted,
-        tabBarStyle: styles.tabBar,
+        tabBarStyle: {
+          ...styles.tabBar,
+          paddingBottom: Math.max(insets.bottom, spacing.sm),
+          height: 56 + Math.max(insets.bottom, spacing.sm),
+        },
       }}
     >
       <Tabs.Screen
@@ -132,12 +143,13 @@ export default function TabsLayout() {
 }
 
 const styles = StyleSheet.create({
-  header: {
+  headerSafe: {
     backgroundColor: colors.surface,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
+  },
+  header: {
     paddingHorizontal: spacing.lg,
-    paddingTop: spacing.sm,
     paddingBottom: spacing.md,
     flexDirection: "row",
     justifyContent: "space-between",

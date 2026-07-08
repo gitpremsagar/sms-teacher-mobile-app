@@ -25,7 +25,7 @@ function ClassStackHeader({ title }: { title: string }) {
         <Text style={styles.title}>{title}</Text>
         <Pressable
           onPress={() => {
-            void logout().then(() => router.replace("/login"));
+            void logout();
           }}
         >
           <Text style={styles.logout}>Log out</Text>
