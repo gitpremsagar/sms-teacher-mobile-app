@@ -1,3 +1,4 @@
+import "react-native-gesture-handler";
 import { Stack, useRouter, useSegments } from "expo-router";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useEffect } from "react";

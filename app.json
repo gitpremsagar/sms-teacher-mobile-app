@@ -7,15 +7,22 @@
     "scheme": "smsteacher",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1e3a5f"
+    },
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1e3a5f"
       },
       "edgeToEdgeEnabled": true,
-      "usesCleartextTraffic": true
+      "package": "com.psagar172.smsteacher"
     },
     "web": {
       "output": "static"
@@ -25,8 +32,13 @@
       "expo-secure-store"
     ],
     "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "544b7e16-444a-4192-8ead-564634f754dc"
+      }
     }
   }
 }
